@@ -1,28 +1,60 @@
-import pandas as pd
 from database.connection import get_connection
+import pandas as pd
+
+
+# pra retornar um itneiro
+def total_produtos():
+
+    conn = get_connection()
+
+    cursor = conn.cursor()
+
+    cursor.execute("SELECT COUNT(*) FROM Produto")
+
+    total = cursor.fetchone()[0]
+
+    cursor.close()
+    conn.close()
+
+    return total
+
+# pra retornar um dataframe
 def get_produtos():
+
     conn = get_connection()
 
-    df = pd.read_sql("""
-                     select * from Produto
-                     """, conn)
-    
+    sql = """
+    SELECT
+        ID_Produto,
+        Nome,
+        Marca,
+        Categoria,
+        Valor_Unitario,
+        Peso
+    FROM Produto
+    ORDER BY ID_Produto
+    """
+
+    df = pd.read_sql(sql, conn)
+
+    conn.close()
+
     return df
 
-def get_clientes():
+def get_produto_por_id(id_produto):
+
     conn = get_connection()
 
-    df = pd.read_sql("""
-                     select * from Clientes
-                     """, conn)
-    
-    return df
+    df = pd.read_sql(
+        """
+        SELECT *
+        FROM Produto
+        WHERE ID_Produto = %s
+        """,
+        conn,
+        params=(id_produto,)
+    )
 
-def get_Fornecedores():
-    conn = get_connection()
+    conn.close()
 
-    df = pd.read_sql("""
-                     select * from Fornecedores
-                     """, conn)
-    
     return df
