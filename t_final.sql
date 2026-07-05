@@ -167,24 +167,24 @@ ALTER TABLE Organiza_Nota_Produto_Venda_do_Lote ADD CONSTRAINT FK_Organiza_Nota_
     REFERENCES Venda_do_Lote (ID_VendadoLote)
     ON DELETE RESTRICT;
  
-ALTER TABLE Interconecta_Produto_Setor_Funcionario_Beneficiario ADD CONSTRAINT FK_Interconecta_Produto_Setor_Funcionario_Beneficiario_1
+ALTER TABLE Interconecta_Produto_Setor_Funcionario_Benificiario ADD CONSTRAINT FK_Interconecta_Produto_Setor_Funcionario_Benificiario_1
     FOREIGN KEY (fk_Produto_ID_Produto)
     REFERENCES Produto (ID_Produto)
     ON DELETE NO ACTION;
  
-ALTER TABLE Interconecta_Produto_Setor_Funcionario_Beneficiario ADD CONSTRAINT FK_Interconecta_Produto_Setor_Funcionario_Beneficiario_2
+ALTER TABLE Interconecta_Produto_Setor_Funcionario_Benificiario ADD CONSTRAINT FK_Interconecta_Produto_Setor_Funcionario_Benificiario_2
     FOREIGN KEY (fk_Setor_ID_Setor)
     REFERENCES Setor (ID_Setor)
     ON DELETE RESTRICT;
  
-ALTER TABLE Interconecta_Produto_Setor_Funcionario_Beneficiario ADD CONSTRAINT FK_Interconecta_Produto_Setor_Funcionario_Beneficiario_3
+ALTER TABLE Interconecta_Produto_Setor_Funcionario_Benificiario ADD CONSTRAINT FK_Interconecta_Produto_Setor_Funcionario_Benificiario_3
     FOREIGN KEY (fk_Funcionario_ID_Funcionario)
     REFERENCES Funcionario (ID_Funcionario)
     ON DELETE NO ACTION;
  
-ALTER TABLE Interconecta_Produto_Setor_Funcionario_Beneficiario ADD CONSTRAINT FK_Interconecta_Produto_Setor_Funcionario_Beneficiario_4
-    FOREIGN KEY (fk_Beneficiario_ID_Beneficiario)
-    REFERENCES Beneficiario (ID_Beneficiario)
+ALTER TABLE Interconecta_Produto_Setor_Funcionario_Benificiario ADD CONSTRAINT FK_Interconecta_Produto_Setor_Funcionario_Benificiario_4
+    FOREIGN KEY (fk_Benificiario_ID_Beneficiario)
+    REFERENCES Benificiario (ID_Beneficiario)
     ON DELETE NO ACTION;
  
 ALTER TABLE Trabalha ADD CONSTRAINT FK_Trabalha_1
